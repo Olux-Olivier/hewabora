@@ -1,70 +1,133 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drinks Night - HewaBora Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Forcer l'image à couvrir tout l'écran */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1570931986061-7a7c1a6eac87?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            opacity: 0.6;
-            z-index: -2;
+
+@extends('dashboard.layout')
+
+@section('title', 'Drinks Night | Hewa Bora')
+
+@section('page-heading', 'Drinks Night')
+
+@push('styles')
+<style>
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
         }
-        /* Couche sombre au-dessus de l'image */
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: -1;
+        to {
+            opacity: 1;
+            transform: translateY(0);
         }
-    </style>
-</head>
-<body class="font-sans relative min-h-screen flex flex-col text-white">
+    }
 
-    <main class="relative z-10 flex flex-col justify-center items-center flex-grow px-4 py-10">
-        <header class="mb-10 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-400 via-purple-500 to-purple-700 bg-clip-text text-transparent drop-shadow-lg">
-                Drinks Night
-            </h1>
-            <a href="{{ route('dashboard.home') }}" class="text-sm text-gray-200 hover:text-purple-400 mt-2 inline-block">
-                <i class="fa-solid fa-house"></i> Retour au Dashboard
-            </a>
-        </header>
+    .page-section {
+        animation: slideUp 0.6s ease-out both;
+    }
 
-        <div class="bg-white/20 backdrop-blur-lg rounded-xl p-6 w-full max-w-5xl shadow-lg border border-white/10">
+    .add-button {
+        transition: all 0.25s ease;
+    }
 
-            <!-- Bouton Ajouter -->
-            <div class="mb-4 flex justify-start">
-                <a href="{{ url('/form') }}" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold px-4 py-2 rounded-lg flex items-center space-x-2 shadow-md">
-                    <i class="fa-solid fa-plus"></i>
-                    <span>Ajouter une boisson</span>
-                </a>
+    .add-button:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(147, 51, 234, 0.2);
+    }
+
+    .add-button:active {
+        transform: translateY(0) scale(0.99);
+    }
+
+    .table-container {
+        animation: slideUp 0.7s ease-out both;
+        animation-delay: 0.12s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+@endpush
+
+
+@section('content')
+
+<div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- En-tête de la page -->
+    <div class="page-section flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+        <div>
+            <div class="flex items-center gap-2 mb-2">
+                <span class="w-9 h-9 flex items-center justify-center rounded-xl
+                             bg-purple-50 text-purple-600">
+                    <i class="fas fa-cocktail"></i>
+                </span>
+
+                <p class="text-sm font-semibold text-purple-600 uppercase tracking-wider">
+                    Night Club
+                </p>
             </div>
 
-            <!-- Tableau -->
-          
-                
-                <x-product-table :products="$drinkProducts" />
-               
-            
-        </div>
-    </main>
-</body>
-</html>
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-800">
+                Drinks Night
+            </h1>
 
+            <p class="text-sm text-slate-500 mt-2">
+                Gérez les boissons disponibles dans l'espace Night Club.
+            </p>
+        </div>
+
+
+        <!-- Ajouter une boisson -->
+        <a
+            href="{{ url('/form') }}"
+            class="add-button inline-flex items-center justify-center gap-2
+                   bg-purple-600 hover:bg-purple-700 text-white
+                   font-semibold px-5 py-3 rounded-xl shadow-sm"
+        >
+            <i class="fas fa-plus"></i>
+            <span>Ajouter une boisson</span>
+        </a>
+
+    </div>
+
+
+    <!-- Tableau des produits -->
+    <div class="table-container bg-white border border-slate-200
+                rounded-2xl shadow-sm overflow-hidden">
+
+        <div class="h-1 bg-gradient-to-r from-purple-500 via-purple-600 to-violet-400"></div>
+
+        <div class="p-4 sm:p-6">
+
+            <div class="flex items-center gap-2 mb-5">
+
+                <span class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600
+                             flex items-center justify-center">
+                    <i class="fas fa-list text-sm"></i>
+                </span>
+
+                <div>
+                    <h2 class="font-semibold text-slate-800">
+                        Liste des boissons
+                    </h2>
+
+                    <p class="text-xs text-slate-500">
+                        Produits enregistrés dans la catégorie Drinks Night
+                    </p>
+                </div>
+
+            </div>
+
+            <x-product-table :products="$drinkProducts" />
+
+        </div>
+
+    </div>
+
+</div>
+
+@endsection
