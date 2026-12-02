@@ -262,6 +262,12 @@
                     <span>Drinks Night</span>
                 </a>
 
+                <a href="{{ route('dashboard.statistics') }}"
+                    class="sidebar-link {{ request()->routeIs('dashboard.statistics') ? 'active' : '' }}">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Statistiques</span>
+                </a>
+
                 <p class="sidebar-section">Gestion</p>
 
                 <a href="{{ url('/form') }}"

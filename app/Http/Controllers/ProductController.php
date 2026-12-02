@@ -248,4 +248,41 @@ public function dashNightDrinks()
     return redirect()->back()->with('success', 'Produit supprimé avec succès.');
 }
 
+
+public function statistics()
+{
+    // Statistiques des Foods du Lounge
+    $foodStats = Product::where('area', 'lounge')
+        ->where('category', 'food')
+        ->get(['dish_type'])
+        ->groupBy(function ($product) {
+            return $product->dish_type ?: 'Non catégorisé';
+        })
+        ->map(function ($products) {
+            return $products->count();
+        });
+
+    // Statistiques des Drinks du Lounge
+    $drinkStats = Product::where('area', 'lounge')
+        ->where('category', 'drink')
+        ->get(['dish_type'])
+        ->groupBy(function ($product) {
+            return $product->dish_type ?: 'Non catégorisé';
+        })
+        ->map(function ($products) {
+            return $products->count();
+        });
+
+    $totalFoods = $foodStats->sum();
+    $totalDrinks = $drinkStats->sum();
+
+    return view('dashboard.statistics', compact(
+        'foodStats',
+        'drinkStats',
+        'totalFoods',
+        'totalDrinks'
+    ));
+}
+
+
 }

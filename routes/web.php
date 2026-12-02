@@ -134,6 +134,9 @@ Route::middleware(DashboardAuth::class)->group(function () {
         'destroy'
     ])->name('products.destroy');
 
+    Route::get('/dashboard/statistiques', [ProductController::class, 'statistics'])
+    ->name('dashboard.statistics');
+
 });
 
 
