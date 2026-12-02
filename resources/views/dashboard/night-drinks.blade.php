@@ -86,7 +86,7 @@
             </h1>
 
             <p class="text-sm text-slate-500 mt-2">
-                
+
             </p>
         </div>
 
@@ -136,7 +136,7 @@
 
                 <span class="text-xs font-semibold text-purple-700
                              bg-purple-50 px-3 py-2 rounded-lg whitespace-nowrap">
-                    {{ $drinkProducts->count() }} produit(s)
+                    {{ $drinkProducts->flatten(1)->count() }} produit(s)
                 </span>
 
             </div>
@@ -175,7 +175,7 @@
 
                 <tbody class="divide-y divide-slate-100">
 
-                    @forelse($drinkProducts as $product)
+                    @forelse($drinkProducts->flatten(1) as $product)
 
                         <tr class="product-row">
 
