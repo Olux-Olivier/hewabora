@@ -231,7 +231,7 @@
                 <a href="{{ route('dashboard.home') }}"
                    class="sidebar-link {{ request()->routeIs('dashboard.home') ? 'active' : '' }}">
                     <i class="fa-solid fa-chart-pie"></i>
-                    <span>Tableau de bord</span>
+                    <span>Tâches de gestion</span>
                 </a>
 
                 <p class="sidebar-section">Espace Lounge</p>

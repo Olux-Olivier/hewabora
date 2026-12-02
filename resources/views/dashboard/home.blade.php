@@ -1,9 +1,8 @@
-
 @extends('dashboard.layout')
 
-@section('title', 'Dashboard')
+@section('title', 'Management Tasks | Hewa Bora')
 
-@section('page-heading', 'Tableau de bord')
+@section('page-heading', 'Tâches de gestion')
 
 @section('content')
 
@@ -80,7 +79,7 @@
     <div class="page-header mb-8">
 
         <p class="text-sm font-medium text-amber-600 mb-2">
-            Tableau de bord
+            Management Tasks
         </p>
 
         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
