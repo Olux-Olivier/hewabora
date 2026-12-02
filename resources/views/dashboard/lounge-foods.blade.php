@@ -3,7 +3,7 @@
 
 @section('title', 'Gestion des Foods | HewaBora')
 
-@section('page-heading', 'Gestion des Foods Lounge')
+@section('page-heading', 'Foods Lounge')
 
 @push('styles')
 <style>
@@ -70,11 +70,11 @@
 
         <div>
             <h1 class="text-2xl font-bold text-slate-800">
-                Foods Lounge
+
             </h1>
 
             <p class="text-sm text-slate-500 mt-1">
-                Gestion des plats du Lounge Bar
+
             </p>
         </div>
 
@@ -252,7 +252,7 @@
                                 </span>
 
                                 <span class="text-slate-500 text-xs">
-                                    FC
+                                    $
                                 </span>
 
                             </td>

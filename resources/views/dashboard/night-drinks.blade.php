@@ -19,33 +19,41 @@
     }
 
     .page-section {
-        animation: slideUp 0.6s ease-out both;
+        animation: slideUp .6s ease-out both;
     }
 
-    .add-button {
-        transition: all 0.25s ease;
+    .add-button,
+    .action-button {
+        transition: all .2s ease;
     }
 
     .add-button:hover {
         transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 8px 20px rgba(147, 51, 234, 0.2);
+        box-shadow: 0 8px 20px rgba(147, 51, 234, .2);
     }
 
-    .add-button:active {
-        transform: translateY(0) scale(0.99);
+    .action-button:hover {
+        transform: scale(1.08);
     }
 
-    .table-container {
-        animation: slideUp 0.7s ease-out both;
-        animation-delay: 0.12s;
+    .action-button:active {
+        transform: scale(.96);
+    }
+
+    .product-row {
+        transition: background-color .2s ease;
+    }
+
+    .product-row:hover {
+        background-color: #faf5ff;
     }
 
     @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
         *::after {
-            animation-duration: 0.01ms !important;
-            transition-duration: 0.01ms !important;
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
         }
     }
 </style>
@@ -56,11 +64,12 @@
 
 <div class="max-w-7xl mx-auto space-y-6">
 
-    <!-- En-tête de la page -->
+    <!-- EN-TÊTE -->
     <div class="page-section flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 
         <div>
             <div class="flex items-center gap-2 mb-2">
+
                 <span class="w-9 h-9 flex items-center justify-center rounded-xl
                              bg-purple-50 text-purple-600">
                     <i class="fas fa-cocktail"></i>
@@ -69,64 +78,230 @@
                 <p class="text-sm font-semibold text-purple-600 uppercase tracking-wider">
                     Night Club
                 </p>
+
             </div>
 
             <h1 class="text-2xl sm:text-3xl font-bold text-slate-800">
-                Drinks Night
+
             </h1>
 
             <p class="text-sm text-slate-500 mt-2">
-                Gérez les boissons disponibles dans l'espace Night Club.
+                
             </p>
         </div>
 
+        <a href="{{ url('/form') }}"
+           class="add-button inline-flex items-center justify-center gap-2
+                  bg-purple-600 hover:bg-purple-700 text-white
+                  font-semibold px-5 py-3 rounded-xl shadow-sm">
 
-        <!-- Ajouter une boisson -->
-        <a
-            href="{{ url('/form') }}"
-            class="add-button inline-flex items-center justify-center gap-2
-                   bg-purple-600 hover:bg-purple-700 text-white
-                   font-semibold px-5 py-3 rounded-xl shadow-sm"
-        >
             <i class="fas fa-plus"></i>
-            <span>Ajouter une boisson</span>
+            Ajouter une boisson
+
         </a>
 
     </div>
 
 
-    <!-- Tableau des produits -->
-    <div class="table-container bg-white border border-slate-200
-                rounded-2xl shadow-sm overflow-hidden">
+    <!-- TABLEAU DES BOISSONS -->
+    <section class="page-section bg-white border border-slate-200
+                    rounded-2xl overflow-hidden shadow-sm">
 
+        <!-- Bande violette -->
         <div class="h-1 bg-gradient-to-r from-purple-500 via-purple-600 to-violet-400"></div>
 
-        <div class="p-4 sm:p-6">
+        <!-- EN-TÊTE DU TABLEAU -->
+        <div class="px-5 py-5">
 
-            <div class="flex items-center gap-2 mb-5">
+            <div class="flex items-center justify-between gap-3">
 
-                <span class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600
-                             flex items-center justify-center">
-                    <i class="fas fa-list text-sm"></i>
-                </span>
+                <div class="flex items-center gap-3">
 
-                <div>
-                    <h2 class="font-semibold text-slate-800">
-                        Liste des boissons
-                    </h2>
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600
+                                flex items-center justify-center">
+                        <i class="fas fa-list text-lg"></i>
+                    </div>
 
-                    <p class="text-xs text-slate-500">
-                        Produits enregistrés dans la catégorie Drinks Night
-                    </p>
+                    <div>
+                        <h2 class="font-bold text-slate-800">
+                            Liste des boissons
+                        </h2>
+
+                        <p class="text-xs text-slate-500 mt-1">
+                            Produits enregistrés dans Drinks Night
+                        </p>
+                    </div>
+
                 </div>
+
+                <span class="text-xs font-semibold text-purple-700
+                             bg-purple-50 px-3 py-2 rounded-lg whitespace-nowrap">
+                    {{ $drinkProducts->count() }} produit(s)
+                </span>
 
             </div>
 
-            <x-product-table :products="$drinkProducts" />
+        </div>
+
+
+        <!-- CONTENU DU TABLEAU -->
+        <div class="border-t border-slate-100 overflow-x-auto">
+
+            <table class="w-full text-sm">
+
+                <!-- COLONNES -->
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+
+                    <tr>
+                        <th class="text-left px-5 py-4 font-semibold">
+                            Boisson
+                        </th>
+
+                        <th class="text-left px-5 py-4 font-semibold">
+                            Catégorie
+                        </th>
+
+                        <th class="text-right px-5 py-4 font-semibold">
+                            Prix
+                        </th>
+
+                        <th class="text-center px-5 py-4 font-semibold">
+                            Actions
+                        </th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @forelse($drinkProducts as $product)
+
+                        <tr class="product-row">
+
+                            <!-- NOM ET ID -->
+                            <td class="px-5 py-4">
+
+                                <p class="font-semibold text-slate-800">
+                                    {{ $product->name }}
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1">
+                                    ID : {{ $product->id }}
+                                </p>
+
+                            </td>
+
+
+                            <!-- CATÉGORIE -->
+                            <td class="px-5 py-4">
+
+                                @if($product->dish_type)
+
+                                    <span class="inline-flex items-center px-3 py-1
+                                                 rounded-lg bg-purple-50
+                                                 text-purple-700 text-xs font-medium">
+                                        {{ $product->dish_type }}
+                                    </span>
+
+                                @else
+
+                                    <span class="text-slate-400 italic text-xs">
+                                        Non catégorisé
+                                    </span>
+
+                                @endif
+
+                            </td>
+
+
+                            <!-- PRIX -->
+                            <td class="px-5 py-4 text-right whitespace-nowrap">
+
+                                <span class="font-bold text-slate-800">
+                                    {{ number_format($product->price, 0, ',', ' ') }}
+                                </span>
+
+                                <span class="text-slate-500 text-xs">
+                                    $
+                                </span>
+
+                            </td>
+
+
+                            <!-- ACTIONS -->
+                            <td class="px-5 py-4">
+
+                                <div class="flex items-center justify-center gap-2">
+
+                                    <!-- MODIFIER -->
+                                    <a href="{{ route('products.edit', $product->id) }}"
+                                       class="action-button w-9 h-9 inline-flex items-center
+                                              justify-center rounded-lg bg-blue-50
+                                              text-blue-600 hover:bg-blue-100"
+                                       title="Modifier">
+
+                                        <i class="fas fa-pen-to-square"></i>
+
+                                    </a>
+
+
+                                    <!-- SUPPRIMER -->
+                                    <form action="{{ route('products.destroy', $product->id) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Voulez-vous vraiment supprimer cette boisson ?')">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                                class="action-button w-9 h-9 inline-flex items-center
+                                                       justify-center rounded-lg bg-red-50
+                                                       text-red-600 hover:bg-red-100"
+                                                title="Supprimer">
+
+                                            <i class="fas fa-trash"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <!-- AUCUN PRODUIT -->
+                        <tr>
+                            <td colspan="4" class="px-5 py-16 text-center">
+
+                                <div class="w-10 h-10 mx-auto mb-3 rounded-xl
+                                            bg-purple-50 text-purple-500
+                                            flex items-center justify-center">
+
+                                    <i class="fas fa-cocktail text-lg"></i>
+
+                                </div>
+
+                                <p class="text-slate-400 font-medium">
+                                    Aucun produit trouvé.
+                                </p>
+
+                            </td>
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
 
         </div>
 
-    </div>
+    </section>
 
 </div>
 
