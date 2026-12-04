@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Session;
 // });
 
 Route::get('/', function () {
-     return view('maintenance');
+     return view('menu');
 });
 
 Route::get('journee-vareuse-classico-2026', function () {
