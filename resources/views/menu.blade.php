@@ -75,7 +75,7 @@
   <!-- Script de redirection -->
   <script>
     setTimeout(() => {
-      window.location.href = "{{ url('/') }}";
+      window.location.href = "{{ url('/lounge/foods') }}";
     }, 3000); // redirige après 3 secondes
   </script>
 
