@@ -9,6 +9,7 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
@@ -433,6 +434,20 @@
     </script>
 
     @stack('scripts')
+
+@if (session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Modification réussie !',
+                text: @json(session('success')),
+                confirmButtonText: 'Parfait',
+                confirmButtonColor: '#d97706'
+            });
+        });
+    </script>
+@endif
 
 </body>
 </html>

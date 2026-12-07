@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -118,7 +119,21 @@ class ProductController extends Controller
         'dish_type' => $request->input('dish_type'),
     ]);
 
-    return redirect()->back()->with('success', 'Produit mis à jour avec succès.');
+    // Déterminer la page de destination
+    if ($product->area === 'lounge' && $product->category === 'food') {
+        $route = 'dashboard.lounge.foods';
+    } elseif ($product->area === 'lounge' && $product->category === 'drink') {
+        $route = 'dashboard.lounge.drinks';
+    } elseif ($product->area === 'night' && $product->category === 'food') {
+        $route = 'dashboard.night.foods';
+    } else {
+        $route = 'dashboard.night.drinks';
+    }
+
+    // Redirection vers la catégorie et le type du produit
+    return redirect()->route($route, [
+        'dish_type' => $product->dish_type
+    ])->with('success', 'Produit mis à jour avec succès.');
 }
 
 // ****************************************************
@@ -284,5 +299,36 @@ public function statistics()
     ));
 }
 
+################
+public function storeMultiple(Request $request)
+{
+    $validated = $request->validate([
+        'products' => 'required|array|min:1',
+        'products.*.name' => 'required|string|max:255',
+        'products.*.price' => 'required|integer|min:0',
+        'products.*.category' => 'required|in:food,drink',
+        'products.*.area' => 'required|in:lounge,night',
+        'products.*.dish_type' => 'required|string|max:255',
+    ]);
+
+    DB::transaction(function () use ($validated) {
+
+        foreach ($validated['products'] as $product) {
+            Product::create([
+                'name' => $product['name'],
+                'price' => $product['price'],
+                'category' => $product['category'],
+                'area' => $product['area'],
+                'dish_type' => $product['dish_type'],
+            ]);
+        }
+
+    });
+
+    return redirect()->back()->with([
+        'success' => count($validated['products']) . ' produit(s) ajouté(s) avec succès.',
+        'clear_cart' => true,
+    ]);
+}
 
 }

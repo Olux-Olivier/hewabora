@@ -137,6 +137,9 @@ Route::middleware(DashboardAuth::class)->group(function () {
     Route::get('/dashboard/statistiques', [ProductController::class, 'statistics'])
     ->name('dashboard.statistics');
 
+    Route::post('/dashboard/products/store-multiple', [ProductController::class, 'storeMultiple'])
+    ->name('products.store-multiple');
+
 });
 
 

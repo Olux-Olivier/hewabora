@@ -1,4 +1,3 @@
-
 @extends('dashboard.layout')
 
 @section('title', 'Modifier un Produit | Hewa Bora')
@@ -98,7 +97,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7">
 
         <div>
-            <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider mb-2">
+            {{-- <p class="text-sm font-semibold text-amber-600 uppercase tracking-wider mb-2">
                 Gestion des produits
             </p>
 
@@ -108,7 +107,7 @@
 
             <p class="text-slate-500 mt-2 text-sm">
                 Modifiez les informations du produit puis enregistrez vos changements.
-            </p>
+            </p> --}}
         </div>
 
         <a
@@ -138,32 +137,11 @@
                 method="POST"
                 enctype="multipart/form-data"
                 class="space-y-6"
+                id="updateProductForm"
             >
 
                 @csrf
                 @method('PUT')
-
-
-                <!-- Messages d'erreur -->
-                @if ($errors->any())
-                    <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4">
-
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="fas fa-exclamation-circle"></i>
-
-                            <p class="font-semibold">
-                                Veuillez corriger les erreurs suivantes :
-                            </p>
-                        </div>
-
-                        <ul class="list-disc pl-5 text-sm space-y-1">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-
-                    </div>
-                @endif
 
 
                 <!-- Informations générales -->
@@ -414,6 +392,10 @@
 
 
 @push('scripts')
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script>
     const categorySelect = document.getElementById('category');
     const dishContainer = document.getElementById('dish-options');
@@ -542,5 +524,47 @@
 
     updateDishOptions();
 
+
+    // Message de succès après modification
+    @if (session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: 'Modification réussie !',
+            text: @json(session('success')),
+            confirmButtonText: 'Parfait',
+            confirmButtonColor: '#d97706'
+        });
+    @endif
+
+
+    // Messages d'erreur de validation Laravel
+    @if ($errors->any())
+        const validationErrors = @json($errors->all());
+
+        const errorList = document.createElement('ul');
+
+        errorList.style.textAlign = 'left';
+        errorList.style.paddingLeft = '20px';
+        errorList.style.marginTop = '10px';
+
+        validationErrors.forEach(function(error) {
+            const item = document.createElement('li');
+
+            item.textContent = error;
+            item.style.marginBottom = '6px';
+
+            errorList.appendChild(item);
+        });
+
+        Swal.fire({
+            icon: 'error',
+            title: 'Modification impossible',
+            html: errorList,
+            confirmButtonText: 'Compris',
+            confirmButtonColor: '#d97706'
+        });
+    @endif
+
 </script>
+
 @endpush
